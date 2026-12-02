@@ -98,7 +98,7 @@ class Evaluator:
         # 類別名稱存取 Class Attributes
         self.suits = Deck.suits
         self.ranks = Deck.ranks
-    
+    	score_list = [0 for _ in range(0, 5)]
     def evaluator(self):  # 判斷五張牌的牌型及強度
         # 測試用5張牌
         cards = [("heart", "13"), ("heart", "1"), ("heart", "12"), ("heart", "11"), ("heart", "10")]
@@ -117,6 +117,7 @@ class Evaluator:
                     tmp += 1
             if rank_max < tmp:
                 rank_max = tmp
+        
                     
                     
         
@@ -132,15 +133,28 @@ class Evaluator:
         Royal_Flush = ("1", "13", "12", "11", "10")
         if len(suits) == 1 and ranks == set(Royal_Flush):  # 花色相同且點數符合Royal_Flush
             print(f"皇家同花順")
+            self.score_list[0] = 10
+            
 
         # 同花順
-        if len(suits) == 1 and len(ranks) == 5 and is_straight == True:
+        elif len(suits) == 1 and len(ranks) == 5 and is_straight == True:
             print(f"同花順")
+            self.score_list[0]= 9
+            if max(rank_list) == 1:
+            	self.score_list[1]= 14
+            else:
+                self.score_list[1]= max(rank_list)
 
         # 四條
         elif len(suits) == 4 and len(ranks) == 2 and rank_max == 4:
             print(f"四條")
-
+			self.score_list[0] = 8
+            if rank_list[0] != rank_list[1]:
+                tmp = rank_list[2]
+            else:
+                tmp = rank_list[0]
+            self.score_list[1] = tmp
+            
         # 葫蘆
         elif len(ranks) == 2 and rank_max == 3:
             print(f"葫蘆")
