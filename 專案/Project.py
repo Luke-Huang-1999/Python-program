@@ -98,16 +98,29 @@ class Evaluator:
         # 類別名稱存取 Class Attributes
         self.suits = Deck.suits
         self.ranks = Deck.ranks
-
+    
     def evaluator(self):  # 判斷五張牌的牌型及強度
         # 測試用5張牌
         cards = [("heart", "13"), ("heart", "1"), ("heart", "12"), ("heart", "11"), ("heart", "10")]
+        #建立花色與點數的集合
         suits = set()
         ranks = set()
         for suit, rank in cards:
             suits.add(suit)
             ranks.add(rank)
-
+        #相同點數最高重複張數
+        rank_max = 0
+        for i in range(0, len(cards)):
+            tmp = 0
+            for j in range(0, len(cards)):
+        		if cards[i][1] == cards[j][1]:
+                    tmp += 1
+            if rank_max < tmp:
+                rank_max = tmp
+                    
+                    
+        
+        
         # 判斷有無連續
         rank_list = sorted(ranks)
         is_straight = True
@@ -125,29 +138,29 @@ class Evaluator:
             print(f"同花順")
 
         # 四條
-        elif len(suits) == 4 and len(ranks) == 2:
+        elif len(suits) == 4 and len(ranks) == 2 and rank_max == 4:
             print(f"四條")
 
         # 葫蘆
-        elif len(ranks) == 2:
+        elif len(ranks) == 2 and rank_max == 3:
             print(f"葫蘆")
 
         # 同花
-        elif len(suits) == 1:
+        elif len(suits) == 1 and rank_max == 1:
             print(f"同花")
 
         # 順子
-        elif len(ranks) == 5 and is_straight == True:
+        elif len(ranks) == 5 and is_straight == True and rank_max == 1:
             print(f"順子")
 
-        # 三條#比較相同數字連續出現幾次
-        elif len((ranks)) == 3:
+        # 三條
+        elif len((ranks)) == 3 and rank_max == 3:
             print(f"三條")
         # 兩對
-        elif len((ranks)) == 3:
+        elif len((ranks)) == 3 and rank_max == 2:
             print(f"兩對")
         # 一對
-        elif len((ranks)) == 4:
+        elif len((ranks)) == 4 and rank_max == 1:
             print(f"一對")
         # 高牌
         else:
