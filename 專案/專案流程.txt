@@ -43,3 +43,26 @@
 2. 建立 AI 自我對弈（Self-play）。
 3. 建立訓練資料與策略測試。
 4. 比較不同 AI 策略的表現。
+
+
+1. Deck 類別
+函數	功能	狀態
+__init__()	建立 52 張牌	已完成
+show_cards()	查看牌堆	已完成
+shuffle()	洗牌	已完成
+draw()	抽取一張牌	已完成
+deal_pre_flop()	發放玩家底牌	進行中
+burn_card()	燒掉一張牌	待完成
+deal_flop()	發出 3 張公共牌	待完成
+deal_community_card()	發出 1 張公共牌（Turn / River）	待完成
+
+2. Game 類別
+資料或函數	功能	狀態
+self.players	儲存所有玩家及其底牌	已建立
+self.deck	建立 Deck 物件	已建立
+self.community_cards	儲存 5 張公共牌	待建立
+start_game()	初始化牌局、洗牌	待完成
+start_pre_flop()	執行 Pre-flop 發牌	待完成
+start_flop()	燒牌並發出 3 張公共牌	待完成
+start_turn()	燒牌並發出第 4 張公共牌	待完成
+start_river()	燒牌並發出第 5 張公共牌	待完成

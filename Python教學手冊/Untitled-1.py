@@ -1,6 +1,3 @@
-a = 59//2
-print(a)
-b = 71//3
-print(b)
-c = 83//4
-print(c)
+cards = [('heart', 'A'), ('heart', 'K'), ('heart', 'Q'), ('heart', 'J'), ('heart', '10')]
+print(len(cards))
+print(cards[1][1])

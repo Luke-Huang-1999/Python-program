@@ -4,7 +4,21 @@ import random
 class Deck:
     cards = []
     suits = ("spade", "heart", "diamond", "club")  # 黑桃、紅心、方塊、梅花
-    ranks = ("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K")  # 點數
+    ranks = (
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+    )  # 點數
 
     def __init__(self):
         temp = []
@@ -15,7 +29,8 @@ class Deck:
         self.draw_index = 0
 
     def show_cards(self):  # 返回現在牌組的狀態
-        return self.cards
+        print(self.cards)
+        # return self.cards
 
     def shuffle(self):  # 洗牌
         random.shuffle(self.cards)
@@ -29,25 +44,162 @@ class Deck:
         else:
             return None
 
+    def burn(self):  # 燒牌-時機Flop, Turn, River的發牌前
+        if self.draw_index < len(self.cards):
+            self.draw_index += 1
+        else:
+            return None
+
+    def deal_flop_community_cards(self):  # 發出 3 張公共牌(Flop)
+        community_cards = []
+        for _ in range(0, 3):
+            card = self.draw()
+            if card is None:
+                return None
+            community_cards.append(card)
+
+        return community_cards
+
+    def deal_turn_river_community_card(self):  # 發出 1 張公共牌
+        card = self.draw()
+        return card
+
 
 class Game:
     def __init__(self, player_cnts):
-        self.players = {}
-        self.player_amout = player_cnts
+        self.players = {}  # 紀錄每位玩家手牌
+        self.player_amount = player_cnts
         for i in range(1, player_cnts + 1):
             self.players[f"player{i}"] = []
 
         self.deck = Deck()  # 建立一個Duck類別的物件
 
+        self.community_cards = []  # 紀錄公共牌
+
     def deal_pre_flop(self):  # 每位玩家發兩張牌(翻牌前)
         for i in range(0, 2):
-            for player in self.players:
+            for j in range(1, len(self.players) + 1):
+                player = f"player{j}"
                 self.players[player].append(self.deck.draw())
-        
+
+    def deal_flop(self):  # 發出3張公共牌
+        self.community_cards = self.deck.deal_flop_community_cards()
+
+    def deal_turn_river(self):  # 發出1張公共牌
+        self.community_cards.append(self.deck.deal_turn_river_community_card())
+
+    def start_game(self):
+        # 洗牌
+        self.deck.shuffle()
 
 
-game = Game(4)
-game.deck.shuffle()
-print(game.deck.show_cards())
-game.deal_pre_flop()
-print(game.players)
+class Evaluator:
+    def __init__(self):
+        # 類別名稱存取 Class Attributes
+        self.suits = Deck.suits
+        self.ranks = Deck.ranks
+
+    def evaluator(self):  # 判斷五張牌的牌型及強度
+        # 測試用5張牌
+        cards = [("heart", "13"), ("heart", "1"), ("heart", "12"), ("heart", "11"), ("heart", "10")]
+        suits = set()
+        ranks = set()
+        for suit, rank in cards:
+            suits.add(suit)
+            ranks.add(rank)
+
+        # 判斷有無連續
+        rank_list = sorted(ranks)
+        is_straight = True
+        for i in range(0, len(rank_list) - 1):
+            if int(rank_list[i + 1]) - int(rank_list[i]) != 1:
+                is_straight = False
+
+        # 皇家同花順
+        Royal_Flush = ("1", "13", "12", "11", "10")
+        if len(suits) == 1 and ranks == set(Royal_Flush):  # 花色相同且點數符合Royal_Flush
+            print(f"皇家同花順")
+
+        # 同花順
+        if len(suits) == 1 and len(ranks) == 5 and is_straight == True:
+            print(f"同花順")
+
+        # 四條
+        elif len(suits) == 4 and len(ranks) == 2:
+            print(f"四條")
+
+        # 葫蘆
+        elif len(ranks) == 2:
+            print(f"葫蘆")
+
+        # 同花
+        elif len(suits) == 1:
+            print(f"同花")
+
+        # 順子
+        elif len(ranks) == 5 and is_straight == True:
+            print(f"順子")
+
+        # 三條#比較相同數字連續出現幾次
+        elif len((ranks)) == 3:
+            print(f"三條")
+        # 兩對
+        elif len((ranks)) == 3:
+            print(f"兩對")
+        # 一對
+        elif len((ranks)) == 4:
+            print(f"一對")
+        # 高牌
+        else:
+            print("高牌")
+
+    def find_best_hand(self):  # 從七張牌中找出最佳五張牌。
+        pass
+
+    def compare_hands(self):  # 比較玩家的評估結果。
+        pass
+
+
+# 模擬比賽開始---------------------------------------------------------
+# 建立Game物件-建立玩家、公共牌、比賽用撲克牌組
+G1 = Game(5)
+
+# 初始化牌局-洗牌、初始化抽牌索引值
+G1.start_game()
+
+# Pre_flop
+# 每位玩家2張手牌
+G1.deal_pre_flop()
+# 下注
+# pass
+
+# Flop
+# 燒牌
+G1.deck.burn()
+# 發出3張公共牌
+G1.deal_flop()
+# 下注
+# pass
+
+# Turn
+# 燒牌
+G1.deck.burn()
+# 發出第四張公共牌
+G1.deal_turn_river()
+
+# River
+# 燒牌
+G1.deck.burn()
+# 發出第 5 張公共牌
+G1.deal_turn_river()
+G1.deck.show_cards()
+# Show down
+# 比較牌型
+# 決定獲勝者
+# 分配底池
+
+# End
+# 結算玩家籌碼
+# 準備下一局
+
+# G1.deck.show_cards()
